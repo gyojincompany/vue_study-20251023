@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vue 컴포넌트 예제</title>
+  </head>
+  <body>
+    <div id="app1">
+      <hello-component></hello-component>
+    </div>
+    <div id="app2">
+      <hello-component></hello-component>
+    </div>
+    <div id="app3">
+      <hi-component></hi-component>
+    </div>
+    <script>
+      //전역(global) 컴포넌트 정의(선언)
+      Vue.component("hello-component", {
+        //컴포넌트 이름 선언
+        template: "<h1>안녕하세요! {{name}}</h1>", //''안에 화면에 표시될 html
+        data() {
+          return {
+            name: "홍길동님", //컴포넌트 내부 데이터 정의
+          };
+        },
+      });
+
+      new Vue({
+        el: "#app1",
+      });
+      new Vue({
+        el: "#app2",
+      });
+      new Vue({
+        el: "#app3",
+        components: {
+          //지역(local) 컴포넌트 선언
+          "hi-component": {
+            template: "<h1>반갑습니다! {{name}}</h1>",
+            data() {
+              return {
+                name: "홍길동님", //컴포넌트 내부 데이터 정의
+              };
+            },
+          },
+        },
+      });
+    </script>
+  </body>
+</html>
